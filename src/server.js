@@ -1,13 +1,7 @@
-const express = require("express");
 require("dotenv").config();
 
-const app = express();
-
-app.use(express.json());
-
-app.get("/", (req, res) => {
-    res.send("URL Shortener API is running...");
-});
+const app = require("./app");
+const pool = require("./config/db");
 
 const PORT = process.env.PORT || 3000;
 

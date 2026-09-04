@@ -8,7 +8,13 @@ const pool = new Pool({
     database: process.env.DB_NAME,
 });
 
-module.exports = pool;
 pool.connect()
-    .then(() => console.log("✅ PostgreSQL Connected"))
-    .catch(err => console.error(err));
+    .then(client => {
+        console.log("✅ PostgreSQL Connected");
+        client.release();
+    })
+    .catch(err => {
+        console.error("❌ PostgreSQL Connection Failed:", err);
+    });
+
+module.exports = pool;

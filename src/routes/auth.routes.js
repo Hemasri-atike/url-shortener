@@ -1,10 +1,17 @@
 const express = require("express");
-const router = express.Router();
 
 const {
-    register,
-} = require("../controllers/auth.controller");
+    createShortUrl
+} = require("../controllers/url.controller");
 
-router.post("/register", register);
+const authenticateToken = require("../middleware/auth.middleware");
+
+const router = express.Router();
+
+router.post(
+    "/",
+    authenticateToken,
+    createShortUrl
+);
 
 module.exports = router;

@@ -5,6 +5,8 @@ const createShortUrl = async (req, res) => {
     try {
         const { originalUrl } = req.body;
 
+        const userId = req.user.userId;
+
         if (!originalUrl) {
             return res.status(400).json({
                 message: "Original URL is required"
@@ -15,12 +17,12 @@ const createShortUrl = async (req, res) => {
             .randomBytes(4)
             .toString("base64url");
 
-        const result = await pool.query(
-            `INSERT INTO urls (original_url, short_code)
-             VALUES ($1, $2)
-             RETURNING *`,
-            [originalUrl, shortCode]
-        );
+       const result = await pool.query(
+    `INSERT INTO urls (user_id, original_url, short_code)
+     VALUES ($1, $2, $3)
+     RETURNING *`,
+    [userId, originalUrl, shortCode]
+);
 
         res.status(201).json({
             message: "URL shortened successfully",

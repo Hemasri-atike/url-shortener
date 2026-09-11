@@ -4,8 +4,14 @@ const {
     createShortUrl
 } = require("../controllers/url.controller");
 
+const authenticateToken = require("../middleware/auth.middleware");
+
 const router = express.Router();
 
-router.post("/", createShortUrl);
+router.post(
+    "/",
+    authenticateToken,
+    createShortUrl
+);
 
 module.exports = router;
